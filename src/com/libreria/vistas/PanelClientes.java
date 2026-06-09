@@ -120,35 +120,65 @@ public class PanelClientes extends JPanel {
 
     private void guardarCliente() {
 
-        try {
+    if(txtNombre.getText().trim().isEmpty()){
 
-            Cliente cliente = new Cliente();
+        JOptionPane.showMessageDialog(
+                this,
+                "El nombre es obligatorio"
+        );
 
-            cliente.setNombre(txtNombre.getText());
-            cliente.setApellido(txtApellido.getText());
-            cliente.setDni(txtDni.getText());
-            cliente.setEmail(txtEmail.getText());
-
-            ClienteDAO dao = new ClienteDAO();
-
-            dao.insertar(cliente);
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Cliente guardado correctamente"
-            );
-
-            cargarClientes();
-            limpiarCampos();
-
-        } catch (ClienteDuplicadoException e) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    e.getMessage()
-            );
-        }
+        return;
     }
+
+    if(txtApellido.getText().trim().isEmpty()){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "El apellido es obligatorio"
+        );
+
+        return;
+    }
+
+    if(!txtDni.getText().matches("\\d{7,8}")){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "El DNI debe tener 7 u 8 numeros"
+        );
+
+        return;
+    }
+
+    try {
+
+        Cliente cliente = new Cliente();
+
+        cliente.setNombre(txtNombre.getText());
+        cliente.setApellido(txtApellido.getText());
+        cliente.setDni(txtDni.getText());
+        cliente.setEmail(txtEmail.getText());
+
+        ClienteDAO dao = new ClienteDAO();
+
+        dao.insertar(cliente);
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Cliente guardado correctamente"
+        );
+
+        cargarClientes();
+        limpiarCampos();
+
+    } catch (ClienteDuplicadoException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                e.getMessage()
+        );
+    }
+}
 
     private void seleccionarCliente() {
 
