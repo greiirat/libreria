@@ -1,30 +1,25 @@
 package com.libreria.main;
 
-import com.libreria.dao.ClienteDAO;
-import com.libreria.modelo.Cliente;
+import com.libreria.vistas.PanelClientes;
+
+import javax.swing.JFrame;
 
 public class TestCliente {
 
     public static void main(String[] args) {
 
-        Cliente cliente = new Cliente();
+        JFrame ventana = new JFrame("Clientes");
 
-        cliente.setNombre("Maximiliano");
-        cliente.setApellido("Arillo");
-        cliente.setDni("12345679");
-        cliente.setEmail("maxiarillo@gmail.com");
+        ventana.setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE
+        );
 
-        ClienteDAO dao = new ClienteDAO();
+        ventana.setSize(800, 600);
 
-        try {
+        ventana.add(new PanelClientes());
 
-            dao.insertar(cliente);
+        ventana.setLocationRelativeTo(null);
 
-            System.out.println("Cliente insertado correctamente");
-
-        } catch (Exception e) {
-
-            System.out.println("Error: " + e.getMessage());
-        }
+        ventana.setVisible(true);
     }
 }
